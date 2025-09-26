@@ -1,0 +1,493 @@
+//The ‘Container‘ Widget
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Container Practice',
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Container Practice')),
+        body: Center(
+          child: Container(
+            margin: const EdgeInsets.all(20.0),
+            padding: const EdgeInsets.all(16.0),
+            height: 150,
+            width: 100,
+            decoration: BoxDecoration(
+              color: Colors.redAccent,
+              borderRadius: BorderRadius.circular(12.0),
+            ),
+            child: const Icon(Icons.home, size: 36),
+          ),
+        ),
+      ),
+    );
+  }
+}
+__________________________________________________________________________________
+//2 The ‘Column‘ & ‘Row‘ Widgets
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Row & Column Practice - Precise',
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Row & Column Practice - Precise')),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text('Task 1 — Column (5 icons)', style: TextStyle(fontSize: 18)),
+              const SizedBox(height: 8),
+              Container(
+                color: Colors.grey.shade200,
+                padding: const EdgeInsets.all(8),
+                child: Column(
+                  // Task 1: five children added
+                  children: const <Widget>[
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              const Text('Task 2 — Same 5 items in a Row (horizontal)', style: TextStyle(fontSize: 18)),
+              const SizedBox(height: 8),
+              Container(
+                color: Colors.grey.shade200,
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  // Task 2: same five children but horizontal
+                  children: const <Widget>[
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              const Text('Task 3 — Row with spaceEvenly (5 icons)', style: TextStyle(fontSize: 18)),
+              const SizedBox(height: 8),
+              Container(
+                color: Colors.grey.shade200,
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  // Task 3: evenly distribute the same five children
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: const <Widget>[
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              const Text('Task 4 — Column aligned to start (left) (5 icons)', style: TextStyle(fontSize: 18)),
+              const SizedBox(height: 8),
+              Container(
+                color: Colors.grey.shade200,
+                padding: const EdgeInsets.all(8),
+                child: Column(
+                  // Task 4: left-align children
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: const <Widget>[
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                    Icon(Icons.star, size: 50),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+______________________________________________________________________________________________________________________
+
+//3 The ‘TextField‘ Widget
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final TextEditingController _passwordController = TextEditingController();
+  String _enteredText = '';
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text('TextField Practice')),
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              // Task 1
+              const TextField(
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: 'Enter your password',
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Task 2
+              const TextField(
+                obscureText: true,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: 'Enter your password',
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Task 3
+              const TextField(
+                obscureText: true,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: 'Enter your password',
+                  icon: Icon(Icons.lock),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Task 4
+              TextField(
+                controller: _passwordController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: 'Enter your password',
+                  icon: Icon(Icons.lock),
+                ),
+                onChanged: (value) {
+                  setState(() {
+                    _enteredText = value;
+                  });
+                },
+              ),
+              const SizedBox(height: 16),
+              Text('You typed: $_enteredText'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+______________________________________________________________________________________________________________________
+//4 Advanced Layout (‘Expanded‘, ‘Flex‘, ‘Spacer‘)
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Expanded / Flex / Spacer Demo',
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Expanded / Flex / Spacer')),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text('Task 1 — Both children wrapped with Expanded (equal share)', style: TextStyle(fontSize: 16)),
+              const SizedBox(height: 8),
+              Container(
+                color: Colors.grey.shade200,
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  children: const [
+                
+                    Expanded(child: SizedBox(height: 100, child: DecoratedBox(decoration: BoxDecoration(color: Colors.red)))),
+                    SizedBox(width: 8),
+                    Expanded(child: SizedBox(height: 100, child: DecoratedBox(decoration: BoxDecoration(color: Colors.green)))),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 24),
+              const Text('Task 2 — flex: 1 (red) and flex: 2 (green)', style: TextStyle(fontSize: 16)),
+              const SizedBox(height: 8),
+              Container(
+                color: Colors.grey.shade200,
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  children: const [
+                    Expanded(flex: 1, child: SizedBox(height: 100, child: DecoratedBox(decoration: BoxDecoration(color: Colors.red)))),
+                    SizedBox(width: 8),
+                    Expanded(flex: 2, child: SizedBox(height: 100, child: DecoratedBox(decoration: BoxDecoration(color: Colors.green)))),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 24),
+              const Text('Task 3 — Replace Row with Column: Expanded fills vertical space', style: TextStyle(fontSize: 16)),
+              const SizedBox(height: 8),
+              
+              Container(
+                color: Colors.grey.shade200,
+                padding: const EdgeInsets.all(8),
+                child: SizedBox(
+                  height: 220, 
+                  child: Column(
+                    children: const [
+                      SizedBox(height: 40, child: DecoratedBox(decoration: BoxDecoration(color: Colors.blue))),
+                    
+                      Expanded(child: DecoratedBox(decoration: BoxDecoration(color: Colors.green))),
+                      SizedBox(height: 40, child: DecoratedBox(decoration: BoxDecoration(color: Colors.orange))),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Note: If this Column were inside a SingleChildScrollView without a bounded height, Expanded would throw an error because the main axis would be unbounded.',
+                style: TextStyle(fontSize: 12, color: Colors.black54),
+              ),
+
+              const SizedBox(height: 24),
+              const Text('Task 4 — Spacer() between two Containers (pushes them to edges)', style: TextStyle(fontSize: 16)),
+              const SizedBox(height: 8),
+              Container(
+                color: Colors.grey.shade200,
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  children: const [
+                    SizedBox(width: 80, height: 80, child: DecoratedBox(decoration: BoxDecoration(color: Colors.purple))),
+                    Spacer(), 
+                    SizedBox(width: 80, height: 80, child: DecoratedBox(decoration: BoxDecoration(color: Colors.teal))),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+______________________________________________________________________________________________________________________
+//5 Widget Tree Challenges
+import 'package:flutter/material.dart';
+
+void main() => runApp(const UserProfileCardApp());
+
+class UserProfileCardApp extends StatelessWidget {
+  const UserProfileCardApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'User Profile Card Challenge',
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Widget Tree Challenge')),
+        body: const Center(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(20),
+            child: UserProfileCard(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class UserProfileCard extends StatelessWidget {
+  const UserProfileCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 360,
+      padding: const EdgeInsets.all(16.0),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100, 
+        borderRadius: BorderRadius.circular(12.0),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          
+          Row(
+            children: [
+              const CircleAvatar(
+                radius: 28,
+                child: Text('A', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              ),
+              const SizedBox(width: 12),
+           
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start, 
+                  children: const [
+                    Text('User Name', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    SizedBox(height: 4),
+                    Text('@username', style: TextStyle(color: Colors.grey)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          
+          const Text(
+            'A short bio about the user goes here. Keep it concise and friendly — this space describes the user in one or two lines.',
+            style: TextStyle(fontSize: 14),
+          ),
+
+          const SizedBox(height: 16),
+
+       
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              ElevatedButton(
+                onPressed: () {
+                
+                },
+                child: const Text('Follow'),
+              ),
+
+              ElevatedButton(
+                onPressed: () {
+                
+                },
+                child: const Text('Message'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const ProductListItemApp());
+
+class ProductListItemApp extends StatelessWidget {
+  const ProductListItemApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Product List Item Challenge',
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Challenge 2 - Product List Item')),
+        body: const Center(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(20),
+            child: ProductListItem(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class ProductListItem extends StatelessWidget {
+  const ProductListItem({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 360,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+     
+          SizedBox(
+            width: 100,
+            height: 100,
+            child: Image.network(
+              'https://via.placeholder.com/150', 
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          const SizedBox(width: 12), 
+         
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: const [
+                Text(
+                  'Product Title',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  'A brief description of the item goes here. It should be concise but informative, showing key details that matter to the user.',
+                  style: TextStyle(fontSize: 14, color: Colors.black54),
+                ),
+                SizedBox(height: 10),
+                Text(
+                  '\$99.99',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.green),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+
+
